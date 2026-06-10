@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "p5js-animation-mcp": {
+      "command": "C:\\Users\\Admin\\Downloads\\p5mcp\\p5mcp\\venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\Admin\\Downloads\\p5mcp\\p5mcp\\mcp_server.py"
+      ],
+      "env": {
+        "DANGEROUSLY_OMIT_AUTH": "true",
+        "SKETCH_DATA_DIR": "C:\\Users\\Admin\\Downloads\\p5mcp\\p5mcp\\data\\sketches",
+        "SESSION_TTL": "86400",
+        "LOG_LEVEL": "INFO",
+        "GROQ_API_KEY": "YOUR_GROQ_API_KEY"
+      }
+    }
+  }
+}

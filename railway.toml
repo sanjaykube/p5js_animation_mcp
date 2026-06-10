@@ -1,0 +1,21 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "python mcp_server.py --http"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5
+
+[[services]]
+name = "p5mcp"
+
+[services.variables]
+DANGEROUSLY_OMIT_AUTH = "true"
+MCP_TRANSPORT         = "http"
+HOST                  = "0.0.0.0"
+ENV                   = "production"
+SKETCH_DATA_DIR       = "./data/sketches"
+SESSION_TTL           = "86400"
+LOG_LEVEL             = "INFO"

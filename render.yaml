@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: p5mcp
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python mcp_server.py --http
+    healthCheckPath: /health
+    envVars:
+      - key: DANGEROUSLY_OMIT_AUTH
+        value: "true"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "10000"
+      - key: ENV
+        value: production
+      - key: SKETCH_DATA_DIR
+        value: ./data/sketches
+      - key: SESSION_TTL
+        value: "86400"
+      - key: LOG_LEVEL
+        value: INFO
